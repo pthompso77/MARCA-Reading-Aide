@@ -25,7 +25,6 @@ from marca.auth import login_required
 from marca.db import get_db
 from marca.nlp.summarizer import doArticleSummary
 
-
 #: Initialize Blueprint
 bp = Blueprint("marcaBP", __name__)
 

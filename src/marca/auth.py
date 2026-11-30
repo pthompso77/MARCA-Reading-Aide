@@ -21,7 +21,6 @@ from flask import Blueprint, flash, redirect, render_template, request, session,
 from werkzeug.security import check_password_hash, generate_password_hash
 from marca.db import get_db
 
-
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 """Blueprint is imported and registered from the factory

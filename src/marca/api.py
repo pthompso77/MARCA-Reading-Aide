@@ -50,14 +50,16 @@ def _view(textobject, paragraph_start, highlight):
     )
     return {
         "paragraph": {"start": paragraph_start, "html": paragraph_html},
-        "highlight": None
-        if highlight is None
-        else {
-            "start": highlight.start,
-            "text": highlight.text,
-            "rating": highlight.userRating,
-            "notes": highlight.userNotes or "",
-        },
+        "highlight": (
+            None
+            if highlight is None
+            else {
+                "start": highlight.start,
+                "text": highlight.text,
+                "rating": highlight.userRating,
+                "notes": highlight.userNotes or "",
+            }
+        ),
     }
 
 

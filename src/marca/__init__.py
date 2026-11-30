@@ -54,7 +54,8 @@ def create_app(test_config=None):
     @app.before_request
     def check_csrf_token():
         """Checks that token is correct on state-changing requests, aborting if not.
-        Forms send it as the csrf_token field; fetch() calls as an X-CSRFToken header."""
+        Forms send it as the csrf_token field; fetch() calls as an X-CSRFToken header.
+        """
         if not app.config.get("CSRF_ENABLED", True):
             return
         if request.method in ("GET", "HEAD", "OPTIONS"):
