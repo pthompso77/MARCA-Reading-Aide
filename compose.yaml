@@ -6,7 +6,7 @@ services:
     environment:
       # only applied when the data volume is first created
       MYSQL_ROOT_PASSWORD: ${MARCA_DB_PASSWORD:-marcadev}
-      MYSQL_DATABASE: ${MARCA_DB_NAME:-pthompsoDB}
+      MYSQL_DATABASE: ${MARCA_DB_NAME:-marca}
     ports:
       - "3306:3306"
     volumes:
@@ -20,7 +20,7 @@ services:
     environment:
       MARCA_DB_HOST: db
       MARCA_DB_PASSWORD: ${MARCA_DB_PASSWORD:-marcadev}
-      MARCA_DB_NAME: ${MARCA_DB_NAME:-pthompsoDB}
+      MARCA_DB_NAME: ${MARCA_DB_NAME:-marca}
       MARCA_SECRET_KEY: ${MARCA_SECRET_KEY:-dev}
       MARCA_LOG_LEVEL: ${MARCA_LOG_LEVEL:-INFO}
     ports:

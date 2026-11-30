@@ -21,6 +21,6 @@ class Config:
     DB_PORT = int(_env("DB_PORT", "3306"))
     DB_USER = _env("DB_USER", "root")
     DB_PASSWORD = _env("DB_PASSWORD", "marcadev")
-    DB_NAME = _env("DB_NAME", "pthompsoDB")
+    DB_NAME = _env("DB_NAME", "marca")
 
     LOG_LEVEL = _env("LOG_LEVEL", "INFO")

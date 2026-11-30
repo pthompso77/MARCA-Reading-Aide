@@ -12,7 +12,7 @@ jobs:
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: marcadev
-          MYSQL_DATABASE: pthompsoDB
+          MYSQL_DATABASE: marca
         ports:
           - 3306:3306
         options: >-
@@ -24,7 +24,7 @@ jobs:
       MARCA_DB_PORT: 3306
       MARCA_DB_USER: root
       MARCA_DB_PASSWORD: marcadev
-      MARCA_DB_NAME: pthompsoDB
+      MARCA_DB_NAME: marca
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
