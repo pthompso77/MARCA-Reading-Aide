@@ -6,6 +6,7 @@
 *.pickle
 *.pkl
 realDBConnect.py
+.env
 *.commits
 *.cgi
 *.old

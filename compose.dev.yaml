@@ -1,0 +1,10 @@
+# Development override: Flask's reloading debug server with the source mounted.
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build
+services:
+  web:
+    command: ["sh", "-c", "flask --app marca db upgrade && exec flask --app marca --debug run --host 0.0.0.0 --port 5000"]
+    environment:
+      # the mounted source takes precedence over the copy installed in the image
+      PYTHONPATH: /app/src
+    volumes:
+      - ./src:/app/src:ro

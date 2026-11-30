@@ -1,0 +1,34 @@
+# Local stack: the web app and its MySQL database.
+# Settings come from .env if present (see .env.example).
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      # only applied when the data volume is first created
+      MYSQL_ROOT_PASSWORD: ${MARCA_DB_PASSWORD:-marcadev}
+      MYSQL_DATABASE: ${MARCA_DB_NAME:-pthompsoDB}
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      retries: 20
+  web:
+    build: .
+    environment:
+      MARCA_DB_HOST: db
+      MARCA_DB_PASSWORD: ${MARCA_DB_PASSWORD:-marcadev}
+      MARCA_DB_NAME: ${MARCA_DB_NAME:-pthompsoDB}
+      MARCA_SECRET_KEY: ${MARCA_SECRET_KEY:-dev}
+      MARCA_LOG_LEVEL: ${MARCA_LOG_LEVEL:-INFO}
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dbdata:
+    # keep the data volume created when this file lived in marca-flask/
+    name: marca-flask_dbdata
