@@ -23,8 +23,6 @@ from marca.nlp.tokenize import sent_tokenize, word_tokenize
 
 # set environment to include nltk_data
 # try:
-# os.environ["NLTK_DATA"] = "/home/pthompso/nltk_data"
-# sys.path.append("/home/pthompso/nltk_data")
 # if (verbose_success):
 # print("\nYES0 set vars")
 # except Exception as e:
