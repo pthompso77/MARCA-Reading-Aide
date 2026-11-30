@@ -1,0 +1,117 @@
+<!--/dev/db.html-->
+
+{% extends 'marca_base.html' %}
+
+<!--HEAD-->
+{% block title %}
+Dev
+{% endblock title %}
+
+
+<!--END HEAD-->
+
+
+{% block subBody %}
+                <form action="/dev/db" method="POST"
+                style="display: flex; flex-direction: column">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="text" name="query">
+                    <input type="submit" value="Submit Query">
+                </form>
+
+    {% block topHalf %}
+        {% block topLeft %}
+        <h3 style="border-bottom: 1px solid gray">Execute response: ({{DBexec}})</h3>
+        <div id="DBresult">
+            Query: {{query}}
+<hr>
+            {% for result in DBresult %}
+                <div>{{result}}</div>
+            {% endfor %}
+        </div>
+
+                {% block topLeft_H1 %}
+                {% endblock topLeft_H1 %}
+
+        {% endblock topLeft %}
+    {% endblock topHalf %}
+
+    {% if summary %}
+    {% else %}
+        {% for para in summary %}
+        <p>
+        {{para}}
+        </p>
+        <br>
+        <hr>
+        {% endfor %}
+    {% endif %}
+
+
+
+    {% if not sentence_scores %}
+    {% else %}
+        {% for a,b in sentence_scores.items() %}
+            <h3>{{b}}</h3>
+            <p>
+            {{a}}
+            </p>
+            <br>
+            <hr>
+        {% endfor %}
+    {% endif %}
+
+    {% if not ft %}
+    {% else %}
+        {% for a,b in ft.items() %}
+            <h3>{{b}}</h3>
+            <p>
+            {{a}}
+            </p>
+            <br>
+            <hr>
+        {% endfor %}
+    {% endif %}
+
+    {% if sentences %}
+        {% for sentence in sentences %}
+            <p>
+            {{sentence}}
+            </p>
+            <br>
+            <hr>
+        {% endfor %}
+    {% endif %}
+
+{% endblock subBody %}
+<!--==============================TOP HALF===================================-->
+
+
+
+        {% block topRight %}
+
+        {% endblock topRight %}
+
+
+<!--=============================BOTTOM HALF=================================-->
+
+
+    {% block bottomHalf %}
+
+        {% block bottomDivID %}
+        {% endblock bottomDivID %}
+
+        {% block bottom_H1 %}
+        {% endblock bottom_H1 %}
+
+
+
+
+    {% endblock bottomHalf %}
+
+
+
+
+
+
+
