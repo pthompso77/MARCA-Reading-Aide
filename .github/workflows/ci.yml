@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: marcadev
+          MYSQL_DATABASE: pthompsoDB
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pmarcadev"
+          --health-interval=5s
+          --health-retries=20
+    env:
+      MARCA_DB_HOST: 127.0.0.1
+      MARCA_DB_PORT: 3306
+      MARCA_DB_USER: root
+      MARCA_DB_PASSWORD: marcadev
+      MARCA_DB_NAME: pthompsoDB
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.30"
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Download NLTK data
+        run: uv run python -m nltk.downloader -d .venv/nltk_data punkt stopwords
+      - name: Lint
+        run: uv run ruff check
+      - name: Check formatting
+        run: uv run ruff format --check
+      - name: Test
+        run: uv run pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t marca:ci .
